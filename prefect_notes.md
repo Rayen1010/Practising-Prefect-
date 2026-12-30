@@ -82,7 +82,16 @@ if __name__ == "__main__":
 3. Prefect is published a PYTHON PACKAGE 
 HOW TO INSTALL IT?
 ---> pip install -U prefect 
-     
+
+4. for mlops work (inluding using prefect):
+many ML libraries include compiled files that could be blocked by windows Smart App Control (it blocks programs that microsoft doesn't recognize)
+for prefect, it blocks prefect.exe: the small launcher uv created when it installed prefect 
+
+BEST OPTION: USE WSL (Linux inside windows)
+command:
+ 
+wsl --install 
+
      
 
 
