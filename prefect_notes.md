@@ -1,0 +1,82 @@
+1. WHY DO WE NEED PREFECT?
+- PROBLEMATIC:
+
+an ML workflow is a chain of steps (ingest → clean → train → evaluate → deploy). Running it with plain Python scripts, notebooks works at first, but becomes fragile in production.
+
+- WHAT IS PREFECT AND WHAT IT DOES? :
+
+1. Definition: 
+
+Prefect is a Python workflow orchestration tool. 
+
+2. WHAT IT DOES: 
+
+It RUNS, SCHEDUELS and MONITORS the pipeline, and HANDLES FAILURES.
+
+HOW ??
+  You keep your normal Python code and add decorators:
+  - @task = one step (e.g. clean_data)
+  - @flow = the whole pipeline, which calls the tasks
+-----------------------------------------------------------
+
+- Prefect Solution:
+  - A small error kills the script → PREFECT RETRIES THE TASK AUTOMATICALLY (retries=3).
+  - Nobody knows it failed →PREFECT CAN SEND A NOTIFICATION (email, Slack...) ONCE SET.
+  - Hard to see what happened → THE PREFECT UI SHOWS THE LOGS AND THE STATE OF EACH TASK.
+  - Must rerun everything → PREFECT RETRIES ONLY the FAILED TASK, AND CAN CACHE THE RESULTS OF OTHERS.
+  - Someone must launch it → PREFECT TUNS IT ON A SCHEDULE (E.G. EVERY NIGHT AT 2 AM).
+  ----------------------------------------------------------
+
+1. WITHOUT PREFECT EXAMPLE:
+
+```python
+data = download_from_api()     # 5 min
+clean = clean_data(data)       # 20 min
+model = train(clean)           # 3 hours
+upload_to_cloud_storage(model) # 10 sec
+```
+
+2. WITH PREFECT EXAMPLE:
+
+<!-- `` = AltGr + Alt -->
+     
+```python
+from prefect import flow, task
+
+@task(retries=3, retry_delay_seconds=30)
+def download_from_api(): ...
+
+@task
+def clean_data(data): ...
+
+@task
+def train(clean): ...
+
+@task(retries=3, retry_delay_seconds=30)
+def upload_to_s3(model): ...
+
+@flow
+def training_pipeline():
+    data = download_from_api()
+    clean = clean_data(data)
+    model = train(clean)
+    upload_to_s3(model)
+
+if __name__ == "__main__":
+    training_pipeline.serve(name="nightly-training", cron="0 2 * * *")
+```    
+
+<!-- making a python script like one in md:
+     ```python
+     script here
+     ```                                 -- >
+
+
+
+
+
+
+
+  
+
+
