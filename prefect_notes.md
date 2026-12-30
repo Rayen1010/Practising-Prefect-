@@ -7,7 +7,10 @@ an ML workflow is a chain of steps (ingest → clean → train → evaluate → 
 
 1. Definition: 
 
-Prefect is a Python workflow orchestration tool. 
+- Prefect is a Python workflow orchestration tool that helps orchestrates all the components of data stack from a central location: "from a central location" means u manage everything from one place only: the Prefect server and its UI. 
+
+- Prefect is opensource (free) + free cloud environment 
+- Prefect is built around python 
 
 2. WHAT IT DOES: 
 
