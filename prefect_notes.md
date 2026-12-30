@@ -76,7 +76,14 @@ if __name__ == "__main__":
 <!-- making a python script like one in md:
      ```python
      script here
-     ```                                 -- >
+ -->
+----------------------------------------------------------
+
+3. Prefect is published a PYTHON PACKAGE 
+HOW TO INSTALL IT?
+---> pip install -U prefect 
+     
+     
 
 
 
